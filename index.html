@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>Calificador TKD</title>
+<meta name="theme-color" content="#1F4B3F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ===================== LOGIN ===================== -->
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="crest"><span>TKD</span></div>
+      <h1>Calificador de exámenes</h1>
+      <p class="sub">Ingresa tu nombre y la clave de calificador para comenzar.</p>
+      <form id="loginForm">
+        <div class="field">
+          <label>Tu nombre</label>
+          <input type="text" id="loginNombre" placeholder="Ej: Maestro Carlos" autocomplete="name">
+        </div>
+        <div class="field">
+          <label>Clave de acceso</label>
+          <input type="password" id="loginClave" placeholder="••••••••" autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Entrar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================== APP ===================== -->
+  <div id="app" style="display:none">
+    <header class="topbar">
+      <div class="brand"><span class="dot"></span> Calificador TKD</div>
+      <div class="who">
+        <span id="topbarName"></span>
+        <button id="logoutBtn" title="Cerrar sesión">
+          <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="view-area">
+      <section id="view-home" class="view active"></section>
+      <section id="view-calificar" class="view"></section>
+      <section id="view-alumnos" class="view"></section>
+      <section id="view-cinturones" class="view"></section>
+      <section id="view-orden" class="view"></section>
+      <section id="view-resultados" class="view"></section>
+    </main>
+
+    <button id="fab" class="fab" style="display:none">
+      <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+
+    <nav class="tabbar">
+      <button data-view="home" class="active"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Inicio</button>
+      <button data-view="calificar"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Calificar</button>
+      <button data-view="alumnos"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 19c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="8.5" r="2.6"/><path d="M16 13.2c2.6.4 4.5 2.3 4.5 5.3"/></svg>Alumnos</button>
+      <button data-view="cinturones"><svg viewBox="0 0 24 24"><path d="M4 12h3l1.5-3 2 6 1.5-3H21"/><circle cx="12" cy="12" r="9.5"/></svg>Cinturones</button>
+      <button data-view="orden"><svg viewBox="0 0 24 24"><path d="M7 4v16M7 4l-3 3M7 4l3 3M17 20V4M17 20l-3-3M17 20l3-3"/></svg>Orden</button>
+      <button data-view="resultados"><svg viewBox="0 0 24 24"><path d="M8 4h8v4a4 4 0 0 1-8 0V4z"/><path d="M8 4H4v2a4 4 0 0 0 4 4M16 4h4v2a4 4 0 0 1-4 4"/><path d="M10 14v3M14 14v3M8 21h8M9 17h6v4H9z"/></svg>Resultados</button>
+    </nav>
+  </div>
+
+  <!-- ===================== BOTTOM SHEET: calificar alumno ===================== -->
+  <div id="sheetOverlay" class="sheet-overlay"></div>
+  <div id="gradingSheet" class="sheet"></div>
+
+  <!-- ===================== MODAL: alumno / cinturón ===================== -->
+  <div id="modalOverlay" class="modal-overlay">
+    <div class="modal" id="modalBody"></div>
+  </div>
+
+  <!-- ===================== Toast / loading ===================== -->
+  <div id="toast" class="toast"></div>
+  <div id="loadingOverlay" class="loading-overlay"><div class="spinner"></div></div>
+
+  <script src="config.js"></script>
+  <script src="api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
